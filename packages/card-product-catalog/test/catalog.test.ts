@@ -8,10 +8,10 @@ test('every product in the catalog is valid', () => {
 
 test('Summit Elite matches its HLR', () => {
   const p = getProduct('ELT');
-  assert.equal(p.hlrId, 'HLR-ELT-2025');
-  assert.equal(p.effectiveFrom, '2025-03-03');
+  assert.equal(p.hlrId, 'HLR-ELT-2027');
+  assert.equal(p.effectiveFrom, '2027-09-01');
   assert.deepEqual(p.annualFee, { primary: 120, additionalCard: 50 });
-  assert.deepEqual(p.rates, { purchaseApr: 20.99, cashAdvanceApr: 22.99, balanceTransferApr: 22.99 });
+  assert.deepEqual(p.rates, { purchaseApr: 17.85, cashAdvanceApr: 22.99, balanceTransferApr: 22.99 });
   assert.deepEqual(p.eligibility, { minPersonalIncome: 60_000, minHouseholdIncome: 100_000, minCreditLimit: 5_000 });
 });
 
