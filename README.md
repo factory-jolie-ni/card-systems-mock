@@ -22,7 +22,7 @@ Products today:
 
 | Code | Product | HLR | Effective |
 | --- | --- | --- | --- |
-| `ELT` | Acme Summit Elite | HLR-ELT-2025 | 2025-03-03 |
+| `ELT` | Acme Summit Elite | HLR-ELT-2027 | 2027-09-01 |
 | `PLT` | Acme Summit Platinum | HLR-PLT-2024 | 2024-09-03 |
 
 ## Run the tests
