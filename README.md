@@ -52,3 +52,16 @@ Reuse existing mechanisms where they exist: annual spend caps use the shared acc
 - Commits and PR titles start with the Jira key, for example `DEMO-78: Summit Elite 2027 refresh – purchase rate 17.85%`.
 - PR bodies list each change as `field: was → now (files)`, the files changed, the tests run and the Jira, HLR and solution links (see the PR template).
 - Money is CAD in dollars; rates are percent with at most two decimals; dates are ISO `YYYY-MM-DD`.
+
+## How these PRs were made
+
+The open pull requests are examples made by [Factory Droid](https://factory.ai), for a made-up "Summit Elite 2027 refresh" with one Jira ticket per team (DEMO-101 to DEMO-107, under the epic DEMO-100). The tickets and the epic are fictional, so the PRs name them without links.
+
+For each team ticket, a separate Droid session ran in parallel, in its own fresh clone of this repo:
+
+1. Droid read the ticket's HLR change (each field's old and new value) and the README and AGENTS.md.
+2. It edited only its team's package: the config holding the values, the package's `src/hlr.ts` (moved to HLR-ELT-2027), and the tests asserting them. The catalog team also updated the product record and this README's products table.
+3. It ran `npm test`.
+4. The runner checked the diff (files outside the team's package are reverted), re-ran the tests, then committed, pushed and opened the PR with the title and body in the format above.
+
+Each PR passes CI on its own; the contract tests run fully once all seven are merged. They are left open as examples.
