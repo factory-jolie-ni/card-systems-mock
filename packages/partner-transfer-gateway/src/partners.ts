@@ -20,11 +20,12 @@ export const partners: Partner[] = [
   { id: 'american', name: 'Prairie Airlines AAdvantage', type: 'airline', ratio: 0.7, minPoints: 1_000, increment: 100 },
   { id: 'harbor-hotels', name: 'Harbor Hotels Rewards', type: 'hotel', ratio: 1, minPoints: 1_000, increment: 100 },
   { id: 'grand-stay', name: 'Grand Stay Rewards', type: 'hotel', ratio: 1, minPoints: 1_000, increment: 100 },
+  { id: 'hotel-partner-tbd', name: 'HOTEL_PARTNER_TBD', type: 'hotel', ratio: 1, minPoints: 1_000, increment: 100 },
 ];
 
 /** Partners each product offers. Northern Air converts to dollars, so its ratio is not 1:1. */
 export const productPartners: Record<string, string[]> = {
-  ELT: ['northern-air', 'atlantic-airways', 'pacific-air', 'american'],
+  ELT: ['northern-air', 'atlantic-airways', 'pacific-air', 'american', 'hotel-partner-tbd'],
   PLT: ['northern-air', 'atlantic-airways', 'pacific-air', 'american'],
 };
 
