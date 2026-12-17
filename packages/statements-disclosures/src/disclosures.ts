@@ -10,7 +10,7 @@ export interface DisclosureBox {
 }
 
 export const disclosureBoxes: Record<string, DisclosureBox> = {
-  ELT: { purchaseApr: 20.99, cashAdvanceApr: 22.99, balanceTransferApr: 22.99, annualFee: 120, additionalCardFee: 50 },
+  ELT: { purchaseApr: 17.85, cashAdvanceApr: 22.99, balanceTransferApr: 22.99, annualFee: 120, additionalCardFee: 50 },
   PLT: { purchaseApr: 20.99, cashAdvanceApr: 22.99, balanceTransferApr: 22.99, annualFee: 39, additionalCardFee: 0 },
 };
 

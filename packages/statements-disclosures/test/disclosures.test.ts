@@ -4,13 +4,13 @@ import { disclosureLines, getDisclosureBox, hlrFor } from '../src/index.ts';
 
 test('Summit Elite disclosure box', () => {
   const d = getDisclosureBox('ELT');
-  assert.deepEqual([d.purchaseApr, d.cashAdvanceApr, d.balanceTransferApr], [20.99, 22.99, 22.99]);
+  assert.deepEqual([d.purchaseApr, d.cashAdvanceApr, d.balanceTransferApr], [17.85, 22.99, 22.99]);
   assert.deepEqual([d.annualFee, d.additionalCardFee], [120, 50]);
 });
 
 test('the box prints rates with two decimals and fees in CAD', () => {
   assert.deepEqual(disclosureLines('ELT'), [
-    'Purchases: 20.99%',
+    'Purchases: 17.85%',
     'Cash advances: 22.99%',
     'Balance transfers: 22.99%',
     'Annual fee: $120 (additional card $50)',
@@ -18,8 +18,8 @@ test('the box prints rates with two decimals and fees in CAD', () => {
   assert.match(disclosureLines('PLT')[3], /additional card free/);
 });
 
-test('Summit Elite disclosures implement HLR-ELT-2025', () => {
-  assert.equal(hlrFor('ELT'), 'HLR-ELT-2025');
+test('Summit Elite disclosures implement HLR-ELT-2027', () => {
+  assert.equal(hlrFor('ELT'), 'HLR-ELT-2027');
 });
 
 test('unknown products have no disclosure box', () => {
