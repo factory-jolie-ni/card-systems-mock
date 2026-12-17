@@ -5,11 +5,11 @@ import { benefitPackages, getBenefitPackage, loungeEntitlement, redeemLoungePass
 test('Summit Elite benefit package', () => {
   const b = getBenefitPackage('ELT');
   assert.deepEqual(b.coverages, ['travel-medical', 'trip-cancellation', 'trip-interruption', 'rental-car']);
-  assert.equal(b.loungePassesPerYear, 0);
+  assert.equal(b.loungePassesPerYear, 4);
 });
 
 test('a product with no lounge passes cannot redeem one', () => {
-  assert.deepEqual(redeemLoungePass('ELT', 0), { ok: false, reason: 'ELT has no lounge passes' });
+  assert.deepEqual(redeemLoungePass('PLT', 0), { ok: false, reason: 'PLT has no lounge passes' });
 });
 
 test('lounge passes count down and stop at the allowance', (t) => {
@@ -20,6 +20,6 @@ test('lounge passes count down and stop at the allowance', (t) => {
   assert.equal(redeemLoungePass('TEST', 2).ok, false);
 });
 
-test('Summit Elite benefits implement HLR-ELT-2025', () => {
-  assert.equal(hlrFor('ELT'), 'HLR-ELT-2025');
+test('Summit Elite benefits implement HLR-ELT-2027', () => {
+  assert.equal(hlrFor('ELT'), 'HLR-ELT-2027');
 });
