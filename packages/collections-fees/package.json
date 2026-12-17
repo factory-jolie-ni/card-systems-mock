@@ -1,0 +1,8 @@
+{
+  "name": "@acme-cards/collections-fees",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Collections & Fees: minimum payments, grace periods and late-fee rules per product.",
+  "exports": "./src/index.ts"
+}

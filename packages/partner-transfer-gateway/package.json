@@ -1,0 +1,8 @@
+{
+  "name": "@acme-cards/partner-transfer-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Partner Transfer Gateway: converts Summit points to airline and hotel partner programs.",
+  "exports": "./src/index.ts"
+}

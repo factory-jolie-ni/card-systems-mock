@@ -1,0 +1,8 @@
+{
+  "name": "@acme-cards/pricing-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pricing & Interest Engine: rate tables and interest charges per product.",
+  "exports": "./src/index.ts"
+}

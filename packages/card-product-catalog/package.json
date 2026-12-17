@@ -1,0 +1,8 @@
+{
+  "name": "@acme-cards/card-product-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Card Product Catalog: product definitions, fees, rates and eligibility for every Acme card.",
+  "exports": "./src/index.ts"
+}

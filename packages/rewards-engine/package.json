@@ -1,0 +1,8 @@
+{
+  "name": "@acme-cards/rewards-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Summit Rewards Engine: earn schedules, category tiers and annual spend caps.",
+  "exports": "./src/index.ts"
+}

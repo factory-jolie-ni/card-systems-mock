@@ -1,0 +1,16 @@
+{
+  "name": "acme-card-systems",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mock Acme card systems (product catalog, pricing, rewards, partner transfers, benefits, fees, statement disclosures) used by the Card Launch Hub demo.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"packages/*/test/*.test.ts\" \"test/*.test.ts\""
+  }
+}

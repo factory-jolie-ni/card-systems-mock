@@ -1,0 +1,8 @@
+{
+  "name": "@acme-cards/statements-disclosures",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Statements & Disclosures: the rate and fee disclosure box on statements and the cardholder agreement.",
+  "exports": "./src/index.ts"
+}
