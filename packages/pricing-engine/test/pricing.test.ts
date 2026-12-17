@@ -4,15 +4,15 @@ import { aprFor, getRateTable, interestCharge, rateChangeDate, hlrFor } from '..
 
 test('Summit Elite rate table', () => {
   const t = getRateTable('ELT');
-  assert.equal(t.purchaseApr, 20.99);
+  assert.equal(t.purchaseApr, 17.85);
   assert.equal(t.cashAdvanceApr, 22.99);
   assert.equal(t.balanceTransferApr, 22.99);
-  assert.equal(t.effectiveFrom, '2025-03-03');
+  assert.equal(t.effectiveFrom, '2027-09-01');
 });
 
 test('interest on a purchase balance uses the product purchase APR', () => {
-  // $1,000 average daily balance for 30 days at 20.99%: 1000 * 0.2099 / 365 * 30 = 17.25
-  assert.equal(interestCharge({ productCode: 'ELT', type: 'purchase', averageDailyBalance: 1000, days: 30 }), 17.25);
+  // $1,000 average daily balance for 30 days at 17.85%: 1000 * 0.1785 / 365 * 30 = 14.67
+  assert.equal(interestCharge({ productCode: 'ELT', type: 'purchase', averageDailyBalance: 1000, days: 30 }), 14.67);
   assert.equal(aprFor('ELT', 'cashAdvance'), 22.99);
 });
 
@@ -30,6 +30,6 @@ test('unknown products have no rate table', () => {
   assert.throws(() => getRateTable('XYZ'), /No rate table/);
 });
 
-test('Summit Elite rates implement HLR-ELT-2025', () => {
-  assert.equal(hlrFor('ELT'), 'HLR-ELT-2025');
+test('Summit Elite rates implement HLR-ELT-2027', () => {
+  assert.equal(hlrFor('ELT'), 'HLR-ELT-2027');
 });
