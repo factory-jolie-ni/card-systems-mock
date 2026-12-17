@@ -5,11 +5,11 @@ export interface BenefitPackage {
   /** Complimentary airport lounge passes per card year, for the primary cardholder. 0 means none. */
   loungePassesPerYear: number;
   /** Lounge network the passes are issued in, when the product has passes. */
-  loungeNetwork: 'DragonPass' | null;
+  loungeNetwork: 'DragonPass' | 'LOUNGE_NETWORK_TBD' | null;
 }
 
 export const benefitPackages: Record<string, BenefitPackage> = {
-  ELT: { coverages: ['travel-medical', 'trip-cancellation', 'trip-interruption', 'rental-car'], loungePassesPerYear: 0, loungeNetwork: null },
+  ELT: { coverages: ['travel-medical', 'trip-cancellation', 'trip-interruption', 'rental-car'], loungePassesPerYear: 4, loungeNetwork: 'LOUNGE_NETWORK_TBD' },
   PLT: { coverages: ['travel-medical', 'trip-cancellation'], loungePassesPerYear: 0, loungeNetwork: null },
 };
 
