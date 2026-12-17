@@ -1,6 +1,6 @@
 /** The HLR each product's config in this system implements. Bump it in the same PR as the system's change for that HLR. */
 export const productHlr: Record<string, string> = {
-  ELT: 'HLR-ELT-2025',
+  ELT: 'HLR-ELT-2027',
   PLT: 'HLR-PLT-2024',
 };
 
