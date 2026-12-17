@@ -10,7 +10,7 @@ export interface RateTable {
 }
 
 export const rateTables: Record<string, RateTable> = {
-  ELT: { purchaseApr: 20.99, cashAdvanceApr: 22.99, balanceTransferApr: 22.99, effectiveFrom: '2025-03-03', increaseNoticeDays: 30 },
+  ELT: { purchaseApr: 17.85, cashAdvanceApr: 22.99, balanceTransferApr: 22.99, effectiveFrom: '2027-09-01', increaseNoticeDays: 30 },
   PLT: { purchaseApr: 20.99, cashAdvanceApr: 22.99, balanceTransferApr: 22.99, effectiveFrom: '2024-09-03', increaseNoticeDays: 30 },
 };
 
