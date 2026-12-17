@@ -13,7 +13,7 @@ export interface FeePolicy {
 }
 
 export const feePolicies: Record<string, FeePolicy> = {
-  ELT: { graceDays: 21, minPayment: { pct: 2, floor: 10 }, lateFee: 29, lateFeeWaiver: null },
+  ELT: { graceDays: 21, minPayment: { pct: 2, floor: 10 }, lateFee: 29, lateFeeWaiver: { periodMonths: 12 } },
   PLT: { graceDays: 21, minPayment: { pct: 2, floor: 10 }, lateFee: 29, lateFeeWaiver: { periodMonths: 12 } },
 };
 
