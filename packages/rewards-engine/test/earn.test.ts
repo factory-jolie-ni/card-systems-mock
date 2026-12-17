@@ -7,13 +7,16 @@ const t = (id: string, postedOn: string, amount: number, category: Transaction['
 test('Summit Elite earn schedule', () => {
   const s = getEarnSchedule('ELT');
   assert.equal(s.basePointsPerDollar, 1);
-  assert.deepEqual(s.rules, [{ category: 'travel', pointsPerDollar: 1.25 }]);
+  assert.deepEqual(s.rules, [
+    { category: 'travel', pointsPerDollar: 1.25 },
+    { category: 'grocery', pointsPerDollar: 3, annualSpendCap: 6_000 },
+  ]);
 });
 
-test('Summit Elite: 1.25 points on travel, 1 point on everything else', () => {
+test('Summit Elite: 1.25 points on travel, 3 points on grocery, 1 point on everything else', () => {
   const acc = newAccumulator('2025-01-01'), s = getEarnSchedule('ELT');
   assert.equal(earnPoints(s, t('1', '2025-02-01', 400, 'travel'), acc).points, 500);
-  assert.equal(earnPoints(s, t('2', '2025-02-01', 250, 'grocery'), acc).points, 250);
+  assert.equal(earnPoints(s, t('2', '2025-02-01', 250, 'grocery'), acc).points, 750);
   assert.equal(earnPoints(s, t('3', '2025-02-01', 99.99, 'dining'), acc).points, 99);
 });
 
@@ -47,6 +50,18 @@ test('the cap resets on the account anniversary', () => {
   assert.equal(points, 12_500 + 1_000 + 1_250);
 });
 
-test('Summit Elite earn schedule implements HLR-ELT-2025', () => {
-  assert.equal(hlrFor('ELT'), 'HLR-ELT-2025');
+test('Summit Elite caps 3x grocery at $6,000 a card year', () => {
+  const s = getEarnSchedule('ELT');
+  let acc = newAccumulator('2025-01-01');
+  const first = earnPoints(s, t('1', '2025-03-01', 5_000, 'grocery'), acc);
+  assert.equal(first.points, 15_000);
+  acc = first.acc;
+  const split = earnPoints(s, t('2', '2025-04-01', 2_000, 'grocery'), acc);
+  assert.equal(split.boostedSpend, 1_000);
+  assert.equal(split.baseSpend, 1_000);
+  assert.equal(split.points, 3_000 + 1_000);
+});
+
+test('Summit Elite earn schedule implements HLR-ELT-2027', () => {
+  assert.equal(hlrFor('ELT'), 'HLR-ELT-2027');
 });

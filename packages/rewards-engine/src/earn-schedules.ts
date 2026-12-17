@@ -4,7 +4,10 @@ export const earnSchedules: Record<string, EarnSchedule> = {
   ELT: {
     productCode: 'ELT',
     basePointsPerDollar: 1,
-    rules: [{ category: 'travel', pointsPerDollar: 1.25 }],
+    rules: [
+      { category: 'travel', pointsPerDollar: 1.25 },
+      { category: 'grocery', pointsPerDollar: 3, annualSpendCap: 6_000 },
+    ],
   },
   PLT: {
     productCode: 'PLT',
